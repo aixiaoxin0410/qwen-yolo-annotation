@@ -23,6 +23,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python demo.py
+      - run: python gallery.py
       - uses: actions/upload-artifact@v4
         with:
           name: annotation-demo-${{ matrix.os }}

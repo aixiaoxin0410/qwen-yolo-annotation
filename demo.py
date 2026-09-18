@@ -94,7 +94,7 @@ def make_fixture():
             {"label": "car", "bbox": [208, 306, 412, 454]},
             {"label": "car", "bbox": [552, 246, 684, 352]},
             {"label": "person", "bbox": [748, 265, 818, 418]},
-            {"label": "dragon", "bbox": [25, 25, 110, 90]},
+            {"label": "dragon", "bbox": [535, 50, 620, 125]},
             {"label": "car", "bbox": [680, 260, 590, 310]},
         ],
     }
@@ -153,7 +153,9 @@ def main():
         d.text((x1 + 7, y1 - 23), label, fill="#8bffcb", font=font(16, True))
     canvas = Image.new("RGB", (1680, 1090), "#101d2d")
     d = ImageDraw.Draw(canvas)
-    d.text((60, 38), "QWEN / ANNOTATION ENGINEERING", font=font(20, True), fill="#83d7bb")
+    d.text(
+        (60, 38), "QWEN / ANNOTATION ENGINEERING", font=font(20, True), fill="#83d7bb"
+    )
     d.text(
         (60, 80),
         "From model reply to reviewable labels",

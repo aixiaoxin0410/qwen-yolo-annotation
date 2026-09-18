@@ -1,14 +1,28 @@
-# 面向 YOLO 标签的批量候选标注工具
+# Qwen YOLO Annotation
+
+**把视觉语言模型回复，变成可以逐框检查的 YOLO 候选标签。**
 
 [![Demo checks](https://github.com/aixiaoxin0410/qwen-yolo-annotation/actions/workflows/ci.yml/badge.svg)](https://github.com/aixiaoxin0410/qwen-yolo-annotation/actions/workflows/ci.yml)
 
-[项目导航](https://github.com/aixiaoxin0410/vision-vlm-portfolio) · [主程序](labeler.py) · [CPU 演示](demo.py) · [行为测试](tests/)
+[主程序](labeler.py) · [CPU 演示](demo.py) · [可视化生成器](gallery.py) · [行为测试](tests/)
 
 将本地 Qwen2.5-VL 的图文回复转为可检查的候选框：读取图片 → 构造 zero/few-shot 对话 → 请求推理服务 → 校验 JSON 和几何约束 → 导出候选 JSON、YOLO txt 与复核图。
 
-![Candidate annotation demo](assets/annotation_demo.png)
+画廊使用自绘场景与已保存的回复 fixture，通过真实解析、验证和导出代码生成；来源统一标为 **fixture replay，未调用 Qwen**。
 
-图中场景由程序绘制，6 个候选来自明确保存的回复 fixture；真实后处理保留 3 个，拒绝重复框、未知类别和倒置框。**这是管线回放演示，未调用 Qwen。** 计数描述 fixture 的处理结果，不表示模型精度。
+## 看一次完整筛选
+
+![候选框逐步筛选动画](assets/annotation_walkthrough.gif)
+
+六个候选逐一接受类别、几何和重复框检查，右侧队列同步显示每个框的判定。
+
+![逐框判定与被拒原因](assets/candidate_decisions.png)
+
+原始框与保留框并排展示，下方放大重复框、未知类别和倒置框，具体数值由验证器计算。
+
+![JSON、YOLO标签和复核图的对应关系](assets/export_artifacts.png)
+
+同一目标从像素框、中心点到归一化 YOLO 行，再对应完整 JSON 与复核图，数据直接读取实际导出物。
 
 ## 快速运行
 
@@ -18,19 +32,25 @@
 git clone https://github.com/aixiaoxin0410/qwen-yolo-annotation.git
 cd qwen-yolo-annotation
 python -m pip install -r requirements.txt
-python demo.py
+python gallery.py
 python -m unittest discover -s tests -v
 ```
 
-输出包括：
+`gallery.py` 先调用 `demo.py` 重建回放，再生成全部 PNG 和 GIF；单独执行 `python demo.py` 可只运行基础演示。输出包括：
 
 ```text
 qwen-yolo-annotation/
-├── assets/annotation_demo.png       # 首页展示图
+├── assets/
+│   ├── annotation_demo.png          # 首页展示图
+│   ├── candidate_decisions.png      # 逐框判定与拒绝原因
+│   ├── export_artifacts.png         # 导出物对应关系
+│   └── annotation_walkthrough.gif   # 逐步筛选动画
 └── examples/
     ├── input/road_scene.png         # 程序绘制的输入图
     ├── replies/road_scene.json      # 固定模拟回复，便于审查
     ├── demo_manifest.json           # 回放来源和统计
+    ├── gallery_manifest.json        # 逐框判定、动画阶段与复现命令
+    ├── gallery/keyframes/           # 从最终 GIF 解码的检查帧
     └── output/
         ├── candidates/road_scene.json
         ├── labels/road_scene.txt
@@ -115,7 +135,7 @@ python labeler.py --input-dir data/target_images --output-dir outputs/annotation
 
 离线测试覆盖 JSON 契约、框检查、YOLO 转换、文件输出、配置一致性和 few-shot 隔离；演示使用固定回复重现完整后处理。真实 Qwen 框质量与人工节省时间需要在独立人工标注集上测量，当前不报告 mAP 或提效百分比。
 
-[GitHub Actions](.github/workflows/ci.yml) 在 Ubuntu 和 Windows 的 Python 3.11 环境中安装本仓库依赖、运行测试和回放演示，并上传 `assets/`、`examples/` 作为检查产物。CI 不调用模型推理服务。
+[GitHub Actions](.github/workflows/ci.yml) 在 Ubuntu 和 Windows 的 Python 3.11 环境中运行测试、重建回放与 PNG/GIF 画廊，并上传 `assets/`、`examples/` 作为检查产物。
 
 后续可固定一组目标图，对 zero-shot / 2-shot 使用相同模型配置，记录候选框质量、无效回复率与人工修订用时。保留人工复核过程比单看 API 成功数量更有解释力。
 

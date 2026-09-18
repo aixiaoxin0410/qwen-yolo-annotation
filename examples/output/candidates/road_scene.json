@@ -48,7 +48,7 @@
     "source_mode": "replay"
   },
   "needs_human_review": true,
-  "raw_model_output": "{\n  \"coordinate_system\": \"pixels\",\n  \"objects\": [\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        206,\n        304,\n        414,\n        456\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        208,\n        306,\n        412,\n        454\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        552,\n        246,\n        684,\n        352\n      ]\n    },\n    {\n      \"label\": \"person\",\n      \"bbox\": [\n        748,\n        265,\n        818,\n        418\n      ]\n    },\n    {\n      \"label\": \"dragon\",\n      \"bbox\": [\n        25,\n        25,\n        110,\n        90\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        680,\n        260,\n        590,\n        310\n      ]\n    }\n  ]\n}\n",
+  "raw_model_output": "{\n  \"coordinate_system\": \"pixels\",\n  \"objects\": [\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        206,\n        304,\n        414,\n        456\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        208,\n        306,\n        412,\n        454\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        552,\n        246,\n        684,\n        352\n      ]\n    },\n    {\n      \"label\": \"person\",\n      \"bbox\": [\n        748,\n        265,\n        818,\n        418\n      ]\n    },\n    {\n      \"label\": \"dragon\",\n      \"bbox\": [\n        535,\n        50,\n        620,\n        125\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        680,\n        260,\n        590,\n        310\n      ]\n    }\n  ]\n}\n",
   "rejected": [
     {
       "raw": {
@@ -65,10 +65,10 @@
     {
       "raw": {
         "bbox": [
-          25,
-          25,
-          110,
-          90
+          535,
+          50,
+          620,
+          125
         ],
         "label": "dragon"
       },

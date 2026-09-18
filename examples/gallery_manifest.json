@@ -1,0 +1,147 @@
+{
+  "source_mode": "replay",
+  "model_inference_executed": false,
+  "input_provenance": "programmatic synthetic scene + stored response fixture",
+  "reproduce_command": "python gallery.py",
+  "fixture": "examples/replies/road_scene.json",
+  "validator": "labeler.extract_json_value + labeler.validate_detections + labeler.to_yolo_line",
+  "proposed": 6,
+  "accepted": 3,
+  "rejected": 3,
+  "decisions": [
+    {
+      "index": 1,
+      "raw": {
+        "label": "car",
+        "bbox": [
+          206,
+          304,
+          414,
+          456
+        ]
+      },
+      "status": "accepted",
+      "reason": "valid candidate"
+    },
+    {
+      "index": 2,
+      "raw": {
+        "label": "car",
+        "bbox": [
+          208,
+          306,
+          412,
+          454
+        ]
+      },
+      "status": "rejected",
+      "reason": "duplicate overlapping same-class box"
+    },
+    {
+      "index": 3,
+      "raw": {
+        "label": "car",
+        "bbox": [
+          552,
+          246,
+          684,
+          352
+        ]
+      },
+      "status": "accepted",
+      "reason": "valid candidate"
+    },
+    {
+      "index": 4,
+      "raw": {
+        "label": "person",
+        "bbox": [
+          748,
+          265,
+          818,
+          418
+        ]
+      },
+      "status": "accepted",
+      "reason": "valid candidate"
+    },
+    {
+      "index": 5,
+      "raw": {
+        "label": "dragon",
+        "bbox": [
+          535,
+          50,
+          620,
+          125
+        ]
+      },
+      "status": "rejected",
+      "reason": "label is not an allowed class"
+    },
+    {
+      "index": 6,
+      "raw": {
+        "label": "car",
+        "bbox": [
+          680,
+          260,
+          590,
+          310
+        ]
+      },
+      "status": "rejected",
+      "reason": "bbox coordinates are unordered or outside the image"
+    }
+  ],
+  "animation_stages": [
+    {
+      "processed": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 6
+    },
+    {
+      "processed": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 5
+    },
+    {
+      "processed": 2,
+      "accepted": 1,
+      "rejected": 1,
+      "pending": 4
+    },
+    {
+      "processed": 3,
+      "accepted": 2,
+      "rejected": 1,
+      "pending": 3
+    },
+    {
+      "processed": 4,
+      "accepted": 3,
+      "rejected": 1,
+      "pending": 2
+    },
+    {
+      "processed": 5,
+      "accepted": 3,
+      "rejected": 2,
+      "pending": 1
+    },
+    {
+      "processed": 6,
+      "accepted": 3,
+      "rejected": 3,
+      "pending": 0
+    }
+  ],
+  "animation_duration_ms": 9700,
+  "outputs": [
+    "assets/candidate_decisions.png",
+    "assets/export_artifacts.png",
+    "assets/annotation_walkthrough.gif"
+  ]
+}
