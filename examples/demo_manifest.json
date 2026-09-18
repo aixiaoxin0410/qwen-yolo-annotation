@@ -1,0 +1,15 @@
+{
+  "source_mode": "replay",
+  "model_inference_executed": false,
+  "reproduce_command": "python demo.py",
+  "input_provenance": "programmatic synthetic scene",
+  "result": {
+    "image": "road_scene.png",
+    "status": "success",
+    "accepted": 3,
+    "rejected": 3,
+    "source_mode": "replay"
+  },
+  "needs_human_review": true,
+  "image": "assets/annotation_demo.png"
+}

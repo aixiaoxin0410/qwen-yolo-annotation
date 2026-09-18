@@ -1,0 +1,23 @@
+{
+  "accepted_boxes": 3,
+  "config_fingerprint": "ca68122f7720394981036df5dc3f488c72d5ab056be0d7e74aa96c6e13d7ef2f",
+  "counts": {
+    "failed": 0,
+    "skipped": 0,
+    "success": 1
+  },
+  "image_count": 1,
+  "needs_human_review": true,
+  "rejected_boxes": 3,
+  "results": [
+    {
+      "accepted": 3,
+      "image": "road_scene.png",
+      "rejected": 3,
+      "source_mode": "replay",
+      "status": "success"
+    }
+  ],
+  "schema_version": 1,
+  "source_mode": "replay"
+}

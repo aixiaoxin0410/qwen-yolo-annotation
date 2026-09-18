@@ -1,0 +1,91 @@
+{
+  "detections": [
+    {
+      "bbox_xyxy": [
+        206.0,
+        304.0,
+        414.0,
+        456.0
+      ],
+      "class_id": 0,
+      "label": "car"
+    },
+    {
+      "bbox_xyxy": [
+        552.0,
+        246.0,
+        684.0,
+        352.0
+      ],
+      "class_id": 0,
+      "label": "car"
+    },
+    {
+      "bbox_xyxy": [
+        748.0,
+        265.0,
+        818.0,
+        418.0
+      ],
+      "class_id": 1,
+      "label": "person"
+    }
+  ],
+  "image": "road_scene.png",
+  "image_size": {
+    "height": 540,
+    "width": 960
+  },
+  "metadata": {
+    "config_fingerprint": "ca68122f7720394981036df5dc3f488c72d5ab056be0d7e74aa96c6e13d7ef2f",
+    "example_content_sha256": [],
+    "input_content_sha256": "add7f26c065f91d76b4e1582286cd2d7c4aeb56da986022f31cf36dc8b0b0287",
+    "label_sha256": "b6208a16ce6b19f41fcb5d614d954eab974d5d822acd6538b2a614c101d359ae",
+    "needs_human_review": true,
+    "review_sha256": "611cbc648796a36cf381a425b8697d0da1fb1de4ac65f11a9e80ee70bb7478ce",
+    "schema_version": 1,
+    "shots": 0,
+    "source_mode": "replay"
+  },
+  "needs_human_review": true,
+  "raw_model_output": "{\n  \"coordinate_system\": \"pixels\",\n  \"objects\": [\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        206,\n        304,\n        414,\n        456\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        208,\n        306,\n        412,\n        454\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        552,\n        246,\n        684,\n        352\n      ]\n    },\n    {\n      \"label\": \"person\",\n      \"bbox\": [\n        748,\n        265,\n        818,\n        418\n      ]\n    },\n    {\n      \"label\": \"dragon\",\n      \"bbox\": [\n        25,\n        25,\n        110,\n        90\n      ]\n    },\n    {\n      \"label\": \"car\",\n      \"bbox\": [\n        680,\n        260,\n        590,\n        310\n      ]\n    }\n  ]\n}\n",
+  "rejected": [
+    {
+      "raw": {
+        "bbox": [
+          208,
+          306,
+          412,
+          454
+        ],
+        "label": "car"
+      },
+      "reason": "duplicate overlapping same-class box"
+    },
+    {
+      "raw": {
+        "bbox": [
+          25,
+          25,
+          110,
+          90
+        ],
+        "label": "dragon"
+      },
+      "reason": "label is not an allowed class"
+    },
+    {
+      "raw": {
+        "bbox": [
+          680,
+          260,
+          590,
+          310
+        ],
+        "label": "car"
+      },
+      "reason": "bbox coordinates are unordered or outside the image"
+    }
+  ],
+  "status": "needs_human_review"
+}
