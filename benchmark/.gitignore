@@ -1,0 +1,10 @@
+/cache/
+/images/
+/candidates/
+/logs/
+/*.jpg
+/*.json*
+/*.csv
+/*.sha256
+/*.part
+/viewer_data.js

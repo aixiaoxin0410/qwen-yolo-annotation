@@ -1,0 +1,12 @@
+{
+ "single": 0.7,
+ "low": 0.4,
+ "high": 0.9,
+ "support_iou": 0.5,
+ "dev_files": {
+  "base_dev.jsonl": "eaba55a5f221ccda82ee1027c3084fef8dddd147d733bfdabd30c8a56278f700",
+  "native_dev.jsonl": "ea0e10a92639dbd0f1dec0f1ff0c0bd03f3f4f983527e5b8a8ea99c561669017",
+  "detect_dev.jsonl": "a45a83f0e2b85198fb6ae99c456353eb9a44e4f8e6d9e7338870928a62aabbb9",
+  "split.json": "35c39475bbe57e759d7eba27ba54d5ba5ff697a16eb3bd3537fc4dcade26e673"
+ }
+}

@@ -367,6 +367,59 @@ def select_examples(
     raise ValueError(f"unknown example strategy: {strategy}")
 
 
+def grounding_size(width: int, height: int) -> tuple[int, int]:
+    """Align with Qwen2.5-VL's 28-pixel grid before requesting absolute boxes."""
+    if min(width, height) < 1:
+        raise ValueError("invalid image dimensions")
+    scale = math.sqrt((640 * 896) / (width * height))
+    w, h = (max(28, 28 * round(d * scale / 28)) for d in (width, height))
+    if w * h > 1003520 or max(w, h) > 200 * min(w, h):
+        raise ValueError("unsupported image aspect ratio")
+    return w, h
+
+
+def grounding_prompt(classes: Sequence[str], extra: str = "") -> str:
+    names = validate_classes(classes)
+    objects = ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
+    example = json.dumps(names[0], ensure_ascii=False)
+    return (
+        f"Detect all instances of {objects} in the image. Output the bounding boxes "
+        'in JSON format as a list of {"bbox_2d": [x1, y1, x2, y2], "label": '
+        + example + '} objects. Use only the labels ' + ", ".join(names)
+        + ". Return [] if none are present."
+        + ("\nTask note: " + extra.strip() if extra.strip() else "")
+    )
+
+
+def parse_grounding(text: str, width: int, height: int) -> dict[str, Any]:
+    """Decode one full array, map to original pixels and keep invalid items for review."""
+    if not isinstance(text, str):
+        raise ValueError("grounding response must be a string")
+    text = text.strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if (len(lines) < 3 or lines[0].strip().lower() not in {"```", "```json"}
+                or lines[-1].strip() != "```"):
+            raise ValueError("invalid grounding code fence")
+        text = "\n".join(lines[1:-1]).strip()
+    # Reuse the strict parser, including its duplicate-key and finite-number checks.
+    parsed = extract_json_value('{"coordinate_system":"pixels","objects":' + text + '}')
+    w, h = grounding_size(width, height)
+    for item in parsed["objects"]:
+        if not isinstance(item, dict):
+            continue
+        if set(item) != {"label", "bbox_2d"}:
+            item["schema_error"] = True
+            continue
+        box = item["bbox_2d"]
+        if (isinstance(box, list) and len(box) == 4
+                and all(type(v) in (int, float) for v in box)):
+            item["bbox"] = [v * width / w if i % 2 == 0 else v * height / h
+                            for i, v in enumerate(box)]
+            del item["bbox_2d"]
+    return parsed
+
+
 class QwenVLClient:
     def __init__(
         self,
@@ -376,7 +429,11 @@ class QwenVLClient:
         retries: int = 2,
         api_key: str = "",
         max_tokens: int = 1024,
+        protocol: str = "standard",
     ):
+        if protocol not in ("standard", "grounding"):
+            raise ValueError("unsupported annotation protocol")
+        self.protocol = protocol
         if timeout_s <= 0 or retries < 0 or max_tokens < 1:
             raise ValueError(
                 "timeout/max_tokens must be positive and retries nonnegative"
@@ -388,6 +445,19 @@ class QwenVLClient:
     def infer(
         self, target_image: Path, prompt: str, examples: Sequence[FewShotExample]
     ) -> str:
+        if self.protocol == "grounding":
+            if examples:
+                raise ValueError("grounding supports zero-shot only")
+            image = load_image(target_image)
+            buffer = io.BytesIO()
+            image.resize(grounding_size(*image.size), Image.Resampling.LANCZOS).save(
+                buffer, format="PNG", compress_level=1
+            )
+            url = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+            return self._request([{"role": "user", "content": [
+                {"type": "image_url", "image_url": {"url": url}},
+                {"type": "text", "text": prompt},
+            ]}])
         messages: list[dict[str, Any]] = [
             {
                 "role": "system",
@@ -430,6 +500,9 @@ class QwenVLClient:
                 ],
             }
         )
+        return self._request(messages)
+
+    def _request(self, messages: list[dict[str, Any]]) -> str:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
@@ -486,7 +559,11 @@ def build_run_settings(
 ) -> dict[str, Any]:
     if source_mode not in {"model", "replay"}:
         raise ValueError("source_mode must be model or replay")
+    native = getattr(client, "protocol", None) == "grounding"
+    if native and shots:
+        raise ValueError("grounding supports zero-shot only")
     return {
+        **({"protocol": "grounding-v1", "grid": 28, "target_area": 640 * 896} if native else {}),
         "source_mode": source_mode,
         "model": getattr(client, "model", type(client).__name__),
         "api_url": getattr(client, "api_url", None),
@@ -677,12 +754,15 @@ def process_one(
             ):
                 return {"image": key, "status": "skipped", "source_mode": source_mode}
             # Incomplete/interrupted writes are regenerated; a JSON file alone is not success.
+        native = settings.get("protocol") == "grounding-v1"
         raw_output = client.infer(
             target_image=image_path,
-            prompt=build_prompt(image.width, image.height, classes, extra_prompt),
+            prompt=(grounding_prompt(classes, extra_prompt) if native else
+                    build_prompt(image.width, image.height, classes, extra_prompt)),
             examples=examples,
         )
-        parsed = extract_json_value(raw_output)
+        parsed = (parse_grounding(raw_output, image.width, image.height)
+                  if native else extract_json_value(raw_output))
         detections, rejected = validate_detections(
             parsed, classes, image.width, image.height
         )
@@ -704,6 +784,9 @@ def process_one(
             "rejected": rejected,
             "raw_model_output": raw_output,
             "metadata": {
+                **({"protocol": "grounding-v1", "canvas": grounding_size(*image.size),
+                    "input_file_sha256": _digest(image_path.read_bytes())}
+                   if native else {}),
                 "schema_version": SCHEMA_VERSION,
                 "source_mode": source_mode,
                 "needs_human_review": True,
@@ -813,6 +896,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--timeout", type=float, default=90.0)
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--protocol", choices=["standard", "grounding"], default="standard",
+                        help="use grounding for image-first zero-shot Qwen2.5-VL bbox_2d")
     parser.add_argument("--extra-prompt", default="")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--overwrite", action="store_true")
@@ -838,6 +923,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         args.retries,
         os.environ.get("VLLM_API_KEY", ""),
         args.max_tokens,
+        protocol=getattr(args, "protocol", "standard"),
     )
     settings = build_run_settings(
         client,

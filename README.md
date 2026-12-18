@@ -6,6 +6,34 @@
 
 [主程序](labeler.py) · [CPU 演示](demo.py) · [可视化生成器](gallery.py) · [行为测试](tests/)
 
+## 真实图片评估
+
+[评估方法和复现命令](benchmark/README.md) · [分组指标](benchmark/reference/test_metrics.csv) · [配对差值](benchmark/reference/paired.csv)
+
+在 COCO val2017 四类分层子集上，用 100 张开发图确定检测器阈值，在另外 1,000 张图上匹配 3,774 个真实目标。精确率是正确候选占输出框的比例，召回率是找回的真实目标比例。按同类别 IoU ≥ 0.50 一对一匹配。
+
+| 方法 | 精确率 | 召回率 | F1 | 误框 | 漏框 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 千问原协议 | 43.45% | 3.07% | 5.74% | 151 | 3,658 |
+| 千问 grounding 协议 | 68.16% | 46.24% | 55.10% | 815 | 2,029 |
+| 单独 Faster R-CNN | 78.75% | 77.08% | 77.91% | 785 | 865 |
+| 双模型筛选 | 88.46% | 69.66% | 77.94% | 343 | 1,145 |
+
+双模型比单独使用检测器少 442 个误框，也多漏 280 个目标。F1 的差异很小。两种千问配置共用预训练 3B 权重，均未微调。原协议中 793 张未输出有效结果，改进后为 23 张，失败图片仍参与评估。
+
+### 在自己的图片上运行
+
+千问服务需允许至少 1,003,520 输入像素。用单独输出目录，保留原图、候选和错误记录。第一个命令可用于自定义类别的零样本标注，第二个命令为可选的四类筛选，需要 CUDA、TorchVision 和[官方权重](https://download.pytorch.org/models/fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth)。
+
+```bash
+python labeler.py --input-dir images --output-dir runs/qwen --classes person,bicycle,car,bus --protocol grounding --api-url http://127.0.0.1:18041/v1/chat/completions
+python fuse.py --input-dir images --qwen-dir runs/qwen --output-dir runs/filtered --weights fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth
+```
+
+保留原有标准协议作为默认值，可继续使用 few-shot。grounding 采用图像在前的零样本请求、按 28 像素对齐的画布、完整数组解析和原图坐标还原。单图失败不导出错误的空标签。筛选器还支持 `--detections 文件.jsonl`，每行包含相对路径 name、尺寸 wh、按分数降序的 boxes 数组，每框格式为 `[类别名,x1,y1,x2,y2,分数]`，可附加原图像素哈希 sha256。输出一律待人工复核。
+
+## 原型与演示
+
 将本地 Qwen2.5-VL 的图文回复转为可检查的候选框：读取图片 → 构造 zero/few-shot 对话 → 请求推理服务 → 校验 JSON 和几何约束 → 导出候选 JSON、YOLO txt 与复核图。
 
 画廊使用自绘场景与已保存的回复 fixture，通过真实解析、验证和导出代码生成；来源统一标为 **fixture replay，未调用 Qwen**。
@@ -133,7 +161,7 @@ python labeler.py --input-dir data/target_images --output-dir outputs/annotation
 
 ## 当前验证范围
 
-离线测试覆盖 JSON 契约、框检查、YOLO 转换、文件输出、配置一致性和 few-shot 隔离；演示使用固定回复重现完整后处理。真实 Qwen 框质量与人工节省时间需要在独立人工标注集上测量，当前不报告 mAP 或提效百分比。
+离线测试覆盖 JSON 契约、逆缩放、同类匹配、YOLO 转换、文件输出、配置一致性和 few-shot 隔离。演示使用固定回复。实图子集报告固定阈值的检测质量，人工修订时长尚未测量。
 
 [GitHub Actions](.github/workflows/ci.yml) 在 Ubuntu 和 Windows 的 Python 3.11 环境中运行测试、重建回放与 PNG/GIF 画廊，并上传 `assets/`、`examples/` 作为检查产物。
 
