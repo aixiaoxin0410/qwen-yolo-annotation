@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title description">
+<title id="title">Qwen2.5-VL-3B 四类候选框评估</title>
+<desc id="description">以完整的零到百分之百刻度绘制 F1。各行同时给出精确率、召回率、误框数和漏框数。</desc>
+<rect width="1080" height="540" rx="18" fill="#f7fafc"/>
+<g font-family="Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<text x="30" y="45" font-size="27" fill="#113549" font-weight="700" text-anchor="start">同一批评估图，训练和筛选各改变了什么？</text>
+<text x="30" y="80" font-size="19" fill="#47657a" font-weight="400" text-anchor="start">Qwen2.5-VL-3B　　训练 15,000 张　　评估 1,000 张　　真值 3,774 个　　IoU ≥ 0.50</text>
+<text x="30" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="start">权重</text>
+<text x="151" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="start">视图</text>
+<text x="310" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="start">F1　 0 至 100%</text>
+<text x="711" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="end">精确率</text>
+<text x="840" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="end">召回率</text>
+<text x="946" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="end">误框</text>
+<text x="1044" y="126" font-size="17" fill="#47657a" font-weight="700" text-anchor="end">漏框</text>
+<text x="30" y="168" font-size="18" fill="#113549" font-weight="400" text-anchor="start">原始权重</text>
+<text x="151" y="168" font-size="18" fill="#113549" font-weight="400" text-anchor="start">标准整图</text>
+<rect x="310" y="154" width="208" height="13" rx="5" fill="#dae4ec"/>
+<rect x="310" y="154" width="114.483" height="13" rx="5" fill="#6384a1"/>
+<text x="607" y="168" font-size="18" fill="#113549" font-weight="700" text-anchor="end">55.04%</text>
+<text x="711" y="168" font-size="18" fill="#113549" font-weight="400" text-anchor="end">67.70%</text>
+<text x="840" y="168" font-size="18" fill="#113549" font-weight="400" text-anchor="end">46.37%</text>
+<text x="946" y="168" font-size="18" fill="#113549" font-weight="400" text-anchor="end">835</text>
+<text x="1044" y="168" font-size="18" fill="#113549" font-weight="400" text-anchor="end">2,024</text>
+<text x="30" y="217" font-size="18" fill="#113549" font-weight="400" text-anchor="start">第 1 轮</text>
+<text x="151" y="217" font-size="18" fill="#113549" font-weight="400" text-anchor="start">标准整图</text>
+<rect x="310" y="203" width="208" height="13" rx="5" fill="#dae4ec"/>
+<rect x="310" y="203" width="144.126" height="13" rx="5" fill="#6384a1"/>
+<text x="607" y="217" font-size="18" fill="#113549" font-weight="700" text-anchor="end">69.29%</text>
+<text x="711" y="217" font-size="18" fill="#113549" font-weight="400" text-anchor="end">70.05%</text>
+<text x="840" y="217" font-size="18" fill="#113549" font-weight="400" text-anchor="end">68.55%</text>
+<text x="946" y="217" font-size="18" fill="#113549" font-weight="400" text-anchor="end">1,106</text>
+<text x="1044" y="217" font-size="18" fill="#113549" font-weight="400" text-anchor="end">1,187</text>
+<rect x="16" y="237" width="1048" height="45" rx="7" fill="#e0f4ee"/>
+<text x="30" y="266" font-size="18" fill="#007565" font-weight="400" text-anchor="start">第 2 轮</text>
+<text x="151" y="266" font-size="18" fill="#007565" font-weight="700" text-anchor="start">标准整图</text>
+<rect x="310" y="252" width="208" height="13" rx="5" fill="#dae4ec"/>
+<rect x="310" y="252" width="148.201" height="13" rx="5" fill="#007565"/>
+<text x="607" y="266" font-size="18" fill="#007565" font-weight="700" text-anchor="end">71.25%</text>
+<text x="711" y="266" font-size="18" fill="#007565" font-weight="700" text-anchor="end">72.97%</text>
+<text x="840" y="266" font-size="18" fill="#007565" font-weight="700" text-anchor="end">69.61%</text>
+<text x="946" y="266" font-size="18" fill="#007565" font-weight="700" text-anchor="end">973</text>
+<text x="1044" y="266" font-size="18" fill="#007565" font-weight="700" text-anchor="end">1,147</text>
+<text x="30" y="315" font-size="18" fill="#113549" font-weight="400" text-anchor="start">第 2 轮</text>
+<text x="151" y="315" font-size="18" fill="#113549" font-weight="400" text-anchor="start">高清整图</text>
+<rect x="310" y="301" width="208" height="13" rx="5" fill="#dae4ec"/>
+<rect x="310" y="301" width="149.633" height="13" rx="5" fill="#6384a1"/>
+<text x="607" y="315" font-size="18" fill="#113549" font-weight="700" text-anchor="end">71.94%</text>
+<text x="711" y="315" font-size="18" fill="#113549" font-weight="400" text-anchor="end">75.36%</text>
+<text x="840" y="315" font-size="18" fill="#113549" font-weight="400" text-anchor="end">68.81%</text>
+<text x="946" y="315" font-size="18" fill="#113549" font-weight="400" text-anchor="end">849</text>
+<text x="1044" y="315" font-size="18" fill="#113549" font-weight="400" text-anchor="end">1,177</text>
+<text x="30" y="364" font-size="18" fill="#113549" font-weight="400" text-anchor="start">第 2 轮</text>
+<text x="151" y="364" font-size="18" fill="#113549" font-weight="400" text-anchor="start">整图加分块</text>
+<rect x="310" y="350" width="208" height="13" rx="5" fill="#dae4ec"/>
+<rect x="310" y="350" width="140.336" height="13" rx="5" fill="#6384a1"/>
+<text x="607" y="364" font-size="18" fill="#113549" font-weight="700" text-anchor="end">67.47%</text>
+<text x="711" y="364" font-size="18" fill="#113549" font-weight="400" text-anchor="end">61.30%</text>
+<text x="840" y="364" font-size="18" fill="#113549" font-weight="400" text-anchor="end">75.01%</text>
+<text x="946" y="364" font-size="18" fill="#113549" font-weight="400" text-anchor="end">1,787</text>
+<text x="1044" y="364" font-size="18" fill="#113549" font-weight="400" text-anchor="end">943</text>
+<rect x="16" y="384" width="1048" height="45" rx="7" fill="#e0f4ee"/>
+<text x="30" y="413" font-size="18" fill="#007565" font-weight="400" text-anchor="start">第 2 轮</text>
+<text x="151" y="413" font-size="18" fill="#007565" font-weight="700" text-anchor="start">六视图筛选</text>
+<rect x="310" y="399" width="208" height="13" rx="5" fill="#dae4ec"/>
+<rect x="310" y="399" width="156.387" height="13" rx="5" fill="#007565"/>
+<text x="607" y="413" font-size="18" fill="#007565" font-weight="700" text-anchor="end">75.19%</text>
+<text x="711" y="413" font-size="18" fill="#007565" font-weight="700" text-anchor="end">81.74%</text>
+<text x="840" y="413" font-size="18" fill="#007565" font-weight="700" text-anchor="end">69.61%</text>
+<text x="946" y="413" font-size="18" fill="#007565" font-weight="700" text-anchor="end">587</text>
+<text x="1044" y="413" font-size="18" fill="#007565" font-weight="700" text-anchor="end">1,147</text>
+<text x="30" y="475" font-size="19" fill="#007565" font-weight="700" text-anchor="start">第 2 轮从标准整图切换到六视图，每图从 1 次生成增至 6 次，少了 386 个误框。</text>
+<text x="30" y="510" font-size="18" fill="#47657a" font-weight="400" text-anchor="start">两种方式共同找到 2,521 个目标。六视图新找回 106 个，也漏掉了原先找到的 106 个。</text>
+</g>
+</svg>

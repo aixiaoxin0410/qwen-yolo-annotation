@@ -1,0 +1,17 @@
+/models/
+/logs/
+/ckpt/
+/results/
+/plans/
+/exports/
+/cache/
+/images/
+/traces.js
+/*.csv
+/*.jsonl
+/*.json
+!/weights.json
+/*.sha256
+/*.part
+/*.txt
+/*.safetensors

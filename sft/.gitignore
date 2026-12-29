@@ -1,0 +1,17 @@
+/adapters/
+/logs/
+/results/
+/deps/
+/images/
+/cache/
+/exports/
+/*.json
+/*.jsonl
+/*.zip
+/*.sha256
+/*.safetensors
+/*.log
+/*.csv
+/*.txt
+/observations.js
+/ready.json

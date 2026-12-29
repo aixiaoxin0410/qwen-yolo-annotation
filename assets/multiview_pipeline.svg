@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="465" viewBox="0 0 1080 465" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen2.5-VL 的多视图 YOLO 预标注流程</title>
+  <desc id="desc">两种分辨率的整图和四个重叠分块使用同一模型。原图坐标下三组结果需要至少两组支持，异常记录另存，导出后人工复核。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8Z" fill="#58788d"/>
+    </marker>
+    <style>
+      text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#113549}
+      .step{font-size:19px;font-weight:700}.detail{font-size:16px;fill:#47657a}
+      .line{fill:none;stroke:#58788d;stroke-width:2;marker-end:url(#arrow)}
+      .panel{fill:#fff;stroke:#c7dbe5;stroke-width:1.5}
+    </style>
+    <g id="scene">
+      <rect width="79" height="48" fill="#dfeff7" rx="4"/>
+      <path d="M0 27H79V48H0Z" fill="#b9d4df"/>
+      <path d="M35 27H45L67 48H8Z" fill="#61879b"/>
+      <path d="M38 35H41V41H38Z" fill="#fff"/>
+      <path d="M16 16H29V33H16Z M60 9H74V31H60Z" fill="#2c506a"/>
+    </g>
+  </defs>
+  <rect width="1080" height="465" rx="18" fill="#f7fafc"/>
+  <text x="30" y="43" style="font-size:27px;font-weight:700">一张图，六次生成，三组结果</text>
+  <text x="1048" y="42" text-anchor="end" class="detail">同一份千问权重　　四类目标</text>
+  <g class="step">
+    <text x="30" y="87">01　准备输入</text>
+    <text x="307" y="87">02　模型推理</text>
+    <text x="574" y="87">03　一致性筛选</text>
+    <text x="852" y="87">04　人工复核</text>
+  </g>
+  <rect x="30" y="106" width="215" height="75" rx="9" class="panel"/>
+  <rect x="30" y="197" width="215" height="75" rx="9" class="panel"/>
+  <rect x="30" y="288" width="215" height="75" rx="9" class="panel"/>
+  <use href="#scene" x="43" y="120"/>
+  <g transform="translate(43,211)">
+    <use href="#scene"/>
+    <g fill="none" stroke="#007565" stroke-width="2">
+      <rect x="51" y="3" width="25" height="32"/>
+      <path d="M64 13V25M58 19H70"/>
+    </g>
+  </g>
+  <g transform="translate(43,302)">
+    <use href="#scene"/>
+    <g stroke-width="1.7" fill="none">
+      <rect width="46" height="28" stroke="#007565"/><rect x="33" width="46" height="28" stroke="#bd5c21"/>
+      <rect y="20" width="46" height="28" stroke="#bd5c21"/><rect x="33" y="20" width="46" height="28" stroke="#007565"/>
+    </g>
+  </g>
+  <g class="detail"><text x="137" y="150">标准整图</text><text x="137" y="241">高清整图</text><text x="137" y="332">4 个分块</text></g>
+  <path class="line" d="M245 144H273V233H305"/>
+  <path d="M245 326H273V233M245 233H273" fill="none" stroke="#58788d" stroke-width="2"/>
+  <rect x="307" y="106" width="214" height="257" rx="10" fill="#12394f"/>
+  <g text-anchor="middle">
+    <text x="414" y="149" style="fill:white;font-size:20px;font-weight:700">Qwen2.5-VL-3B</text>
+    <text x="414" y="181" style="fill:#b6dfed;font-size:16px">vLLM 并发请求</text>
+    <path d="M329 203H499" stroke="#50788d"/>
+    <g style="font-size:17px">
+      <text x="414" y="236" style="fill:white">解析类别与对角点</text>
+      <text x="414" y="271" style="fill:white">校验 JSON 和边界</text>
+      <text x="414" y="306" style="fill:white">逆缩放并加裁剪偏移</text>
+    </g>
+    <text x="414" y="338" style="fill:#b6dfed;font-size:16px">统一至原图坐标</text>
+  </g>
+  <path class="line" d="M521 233H570"/>
+  <rect x="574" y="106" width="224" height="257" rx="10" fill="#e0f4ee" stroke="#95cec1"/>
+  <g text-anchor="middle">
+    <text x="686" y="147" style="fill:#076e60;font-size:20px;font-weight:700">至少两组支持</text>
+    <text x="686" y="181" class="detail">同类框 IoU ≥ 0.50</text>
+    <path d="M598 203H774" stroke="#95cec1"/>
+    <text x="686" y="236" class="detail">先过滤分块接缝</text>
+    <text x="686" y="270" class="detail">四个分块合计一票</text>
+    <text x="686" y="304" class="detail">优先匹配两种整图</text>
+    <text x="686" y="338" class="detail">保留整图坐标并去重</text>
+  </g>
+  <path class="line" d="M798 233H848"/>
+  <rect x="852" y="106" width="198" height="257" rx="10" class="panel"/>
+  <g text-anchor="middle">
+    <text x="951" y="147" class="step">待复核候选</text>
+    <text x="951" y="181" class="detail">按异常与密度排序</text>
+    <path d="M869 203H1033" stroke="#c7dbe5"/>
+    <text x="951" y="236" class="detail">YOLO 标签 TXT</text>
+    <text x="951" y="270" class="detail">原始回复与框 JSON</text>
+    <text x="951" y="304" class="detail">带框预览 JPG</text>
+    <text x="951" y="338" class="detail">复核清单 CSV</text>
+  </g>
+  <path class="line" d="M414 363V389"/>
+  <rect x="30" y="393" width="1020" height="49" rx="8" fill="#f8ecd9"/>
+  <text x="48" y="424" style="fill:#834419;font-size:17px;font-weight:700">异常处理</text>
+  <text x="154" y="424" style="fill:#754819;font-size:17px">生成失败单列错误。部分视图无效但仍有候选时，标为 partial。合法空结果也需要复核。</text>
+</svg>
